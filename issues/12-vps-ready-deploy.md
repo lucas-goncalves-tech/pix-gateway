@@ -46,3 +46,7 @@ The full stack runs on one VPS behind nginx with TLS, provider-agnostic, secrets
 - [ ] A backup is taken and restored into a scratch database; row counts match.
 - [ ] CI is green including the image build; `./mvnw verify` passes with all gates.
 - [ ] `.env` is untracked, `.env.example` contains placeholders only, and no local test secret works against the prod configuration.
+## Exact security defaults
+
+- Logs: Docker `json-file` driver, `max-size: 10m`, `max-file: 5` per service. A cron job every 5 minutes checks the health endpoint and the audit thresholds from issue 11 and appends breaches to an alerts log on the VPS. This is log-based alerting without a paging service, stated honestly; wiring it to email or a chat webhook is operator configuration, not application code.
+- Backups: daily `pg_dump`, encrypted with **age** to a public key whose private key stays off the VPS, retention 7 daily and 4 weekly, restore test decrypts with the offline key.

@@ -54,3 +54,7 @@ None.
 - [ ] `./mvnw verify` passes with only the smoke test, using Testcontainers, with the dev compose stopped.
 - [ ] JaCoCo report is generated; CI is green and uploads it.
 - [ ] Committing a fake secret in a scratch branch makes the secret scan fail; remove the branch after proving it.
+## Exact security defaults
+
+- Secret scanner: **gitleaks** in CI, pinned action SHA, default ruleset, fail on any finding.
+- Dependency scanner: **OWASP Dependency-Check** Maven plugin, added as a gate in issue 11, fail on CVSS 7.0 or higher. Suppressions live in one reviewed file, each with a reason and an expiry date at most 90 days out; expired suppressions fail the build.

@@ -77,7 +77,7 @@ One feature is one package. Inside each feature: `api` / `domain` / `application
 | --- | --- | --- |
 | A01 Broken Access Control | Scoped read/admin API keys, deny by default, health-only public actuator, OpenAPI off in production, no client-supplied URL fetching (SSRF not applicable) | 03, 06, 07, 11, 12 |
 | A02 Security Misconfiguration | nginx TLS + headers, only proxy ports public, no default credentials, verbose errors off, CORS denied by default | 01, 11, 12 |
-| A03 Software Supply Chain Failures | Pinned dependencies/actions/base images, Maven wrapper, secret scan in CI, dependency vulnerability gate | 01, 11, 12 |
+| A03 Software Supply Chain Failures | Pinned dependencies/actions/base images, Maven wrapper, gitleaks secret scan, OWASP Dependency-Check gate at CVSS 7.0+ | 01, 11, 12 |
 | A04 Cryptographic Failures | HMAC-SHA256 raw-body signatures, constant-time compares, secret length/rotation rules, TLS, masked `chavePix` in logs and reads | 03, 07, 11, 12 |
 | A05 Injection | Parameterized JPA only, strict field validation, enum statuses, pagination/sort allowlists, log sanitization | 02, 03, 07, 11 |
 | A06 Insecure Design | Threat model below, state machine, idempotency, amount/rate limits, abuse-case tests | 02–08, 11 |

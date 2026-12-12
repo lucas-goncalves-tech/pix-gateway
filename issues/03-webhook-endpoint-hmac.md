@@ -46,3 +46,7 @@ Unit: signature verifier (valid, wrong secret, tampered body, stale timestamp, p
 - [ ] The same body with one byte changed returns 401 and writes nothing.
 - [ ] A second event for the same `txid` with a new `endToEndId` updates accepted status on the same payment row.
 - [ ] No secret or API key appears in git or in logs.
+## Exact security defaults
+
+- API keys and the HMAC secret are at least 32 random bytes, generated with a CSPRNG, never human-chosen passwords. Optional previous-value environment variables (`PIX_READ_API_KEY_PREVIOUS`, `PIX_ADMIN_API_KEY_PREVIOUS`) accept the old key during a rotation window of at most 24 hours, after which the previous value is removed.
+- Webhook request body cap: 64 KB, enforced before signature verification work beyond hashing the bounded body.

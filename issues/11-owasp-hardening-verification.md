@@ -40,3 +40,9 @@ Verify the system category by category against the OWASP Top 10:2025 and close t
 - [ ] Prod profile with a missing or short secret refuses to start.
 - [ ] README OWASP matrix matches what the tests actually prove; no category claims more than the evidence.
 - [ ] `./mvnw verify` passes with the coverage gate; CI is green.
+## Exact security defaults
+
+- Rate limits (Bucket4j, per source IP unless stated): webhook 120/minute; signature failures 10/minute, then 429 for the remainder of the window; read API 120/minute per API key; admin replay 10/minute per API key; invalid API key attempts 10/minute. Limits are configuration with these defaults; tests override them explicitly.
+- Security headers on every API response: `Strict-Transport-Security: max-age=31536000; includeSubDomains` (HTTPS only), `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'`, `Referrer-Policy: no-referrer`, `Permissions-Policy: camera=(), microphone=(), geolocation=()`, `Cache-Control: no-store` on authenticated responses.
+- Dependency gate: OWASP Dependency-Check, fail CVSS 7.0+, suppressions expire within 90 days. Secret gate: gitleaks, any finding fails.
+- Audit metrics: Micrometer counters `security.signature.failures`, `security.auth.failures`, `pix.webhook.duplicates`, `pix.dead_letters`, `pix.replays`, exposed only on the admin-authenticated metrics endpoint. Alert thresholds for issue 12: more than 20 auth or signature failures in 5 minutes, any dead letter, health check failure.
